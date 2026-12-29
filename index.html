@@ -40,17 +40,26 @@ h1,h2,h3{letter-spacing:-.015em}h1{font-size:clamp(2.3rem,5vw,4.2rem)}
 .pic .h{stroke:var(--a);stroke-width:2.5}.pic .x{stroke:#ff5c8a;stroke-width:2.5}.pic .f,.pic .f circle{fill:var(--a);stroke:none}
 #pj .chips{margin-top:18px}
 @media(max-width:560px){.pm{flex-direction:column-reverse;align-items:flex-start;gap:14px}.pm .pic{width:100%;height:110px}}
+.menu{display:none}.nums{display:contents}a.t{text-decoration:none}.nl{display:block;color:var(--a);font-size:.85rem;font-weight:600;margin-top:8px}
+@media(max-width:700px){
+header,main{padding-left:14px;padding-right:14px}h1{font-size:2.3rem}.bento{gap:12px}.bento>.t,.nums{grid-column:1/-1}.photo{min-height:360px}
+header b{width:100%}header,.menu{gap:6px}
+header button,.menu button{flex:1 1 40%;border:0;background:none;border-radius:14px;padding:11px 8px;font-size:.9rem}
+header button[aria-pressed=true],.menu button[aria-pressed=true]{background:var(--a)}
+.menu{display:flex;flex-wrap:wrap;grid-column:1/-1;background:var(--card);border-radius:20px;padding:6px}
+body:has(#home:not([hidden])) header button{display:none}
+.nums{display:block;background:var(--card);border-radius:20px;padding:4px 18px}
+.nums a.t{display:flex;gap:14px;align-items:center;background:none;border:0;border-radius:0;padding:16px 0;transform:none}
+.nums a.t+a.t{border-top:1px solid var(--line)}
+.nums .num{font-size:1.8rem;width:96px;flex:none}.nt{font-size:.95rem;line-height:1.4}.nl{margin-top:2px}
+}
 </style></head><body>
 <header><b>Akshaya.</b><button data-v="home">Home</button><button data-v="work">Projects</button><button data-v="lab">Reliability case studies</button><button data-v="me">Journey</button></header>
 <main>
 <section id="home"><div class="bento">
 <div class="t w8"><h1>I build systems, then try to break them.</h1><p class="type" style="font-size:1.5rem">I work in <b id="ty">cloud and platform</b></p><p class="soft">Aspiring DevOps, cloud and platform engineer. B.Tech CSE at IIT Jodhpur.</p><p id="links" style="margin-top:20px"></p></div>
 <div class="t photo"><div role="img" aria-label="Akshaya"></div></div>
-<div class="t w3"><span class="num">100k+</span>enterprise records a year automated at GE Vernova</div>
-<div class="t w3"><span class="num">34+</span>Indian languages covered at Carvewing</div>
-<div class="t w3"><span class="num">200</span>Among Top 200 in Flipkart GWC</div>
-<div class="t w3"><span class="num">300+</span>DSA questions solved</div>
-</div><h2>Experience</h2><div class="bento"><div class="t w6"><h3>GE Vernova Gas Power</h3><p class="soft">Software Engineering Intern, 2026</p><p>AI workflow automation: reporting cut from days to hours, expense categorization across 20+ categories, and an AI session for 250+ employees.</p><div class="chips" data-s="Python,Git"></div></div>
+<div class="menu"><button data-v="home">Home</button><button data-v="work">Projects</button><button data-v="lab">Reliability case studies</button><button data-v="me">Journey</button></div><div class="nums"><a class="t w3" href="#me"><span class="num">100k+</span><span class="nt">enterprise records a year automated at GE Vernova<span class="nl">See experience →</span></span></a><a class="t w3" href="#me"><span class="num">34+</span><span class="nt">Indian languages covered at Carvewing<span class="nl">See experience →</span></span></a><a class="t w3" href="#lab/0"><span class="num">4</span><span class="nt">fault drills run on my own AWS stack<span class="nl">Read the report →</span></span></a><a class="t w3" href="https://codeforces.com/profile/Estheriitj/"><span class="num">300+</span><span class="nt">DSA questions solved<span class="nl">Codeforces profile →</span></span></a></div></div><h2>Experience</h2><div class="bento"><div class="t w6"><h3>GE Vernova Gas Power</h3><p class="soft">Software Engineering Intern, 2026</p><p>AI workflow automation: reporting cut from days to hours, expense categorization across 20+ categories, and an AI session for 250+ employees.</p><div class="chips" data-s="Python,Git"></div></div>
 <div class="t w6"><h3>Carvewing Solutions</h3><p class="soft">Technical Intern, 2025</p><p>Speech to prescription to translation: a 3-agent pipeline with its backend, database and web app. Benchmarked 5+ LLM architectures.</p><div class="chips" data-s="Python,FastAPI,PostgreSQL,React"></div></div></div><h2>My tech stack</h2><div class="bento" id="stack"></div></section>
 <section id="work" hidden><h2>Projects</h2><div class="chips" id="flt" style="margin-bottom:18px"></div><div class="bento" id="pj"></div></section>
 <section id="lab" hidden><h2>Reliability and infra case studies</h2><p class="soft">Three long reads: what broke, what I saw, what I did and what I still don’t know.</p><div class="bento" id="cs"></div></section>
@@ -73,7 +82,7 @@ const table=r=>`<div class="sc"><table>${r.map((x,i)=>`<tr>${x.split("|").map(c=
 const flow=f=>`<div class="flow">${f.split(">").map(c=>`<div class="col">${c.split("|").map(n=>`<div class="node">${n}</div>`).join("")}</div>`).join('<span class="ar">➜</span>')}</div>`;
 const R="Reliability and infra",A="AI and ML systems",S="Systems programming",B="Backend and apps";
 const P=[
-["OPD Healthcare on AWS",R,"rel","I turned on rollback protection. Why did a bad deploy still take everything down?","An outpatient department app used as the workload for running AWS like a production service.","Built the network, compute and database with Terraform. Shipped through GitHub Actions with Trivy scans, set a 99.5% SLO, then broke it on purpose four times.","GitHub Actions>Trivy and ECR>ALB and Nginx>FastAPI on Fargate>RDS","AWS,Terraform,GitHub Actions,Docker,Trivy,OpenTelemetry","Akkiiitj/Flagship"],
+["OPD HealthCare on AWS",R,"rel","I turned on rollback protection. Why did a bad deploy still take everything down?","An outpatient department app used as the workload for running AWS like a production service.","Built the network, compute and database with Terraform. Shipped through GitHub Actions with Trivy scans, set a 99.5% SLO, then broke it on purpose four times.","GitHub Actions>Trivy and ECR>ALB and Nginx>FastAPI on Fargate>RDS","AWS,Terraform,GitHub Actions,Docker,Trivy,OpenTelemetry","Akkiiitj/Flagship"],
 ["InfraMind",R+","+A,"rel","What if your system breaks at 3 a.m. and restarting doesn’t fix it?","A Kubernetes engine that does the first stretch of triage: what failed first, what changed, what not to do.","It gathers evidence, scores ten root-cause hypotheses, rejects harmful plans, asks for approval, applies a fix and restores the old state if the fix fails. Nine live faults on a local cluster.","Pods, logs, metrics>Monitor>Root cause>Veto harmful plans>Approval>Fix and verify","Kubernetes,Python,LangGraph,FastAPI,Prometheus,MLflow","Akkiiitj/InfraMine"],
 ["CAPR load balancer",R+","+A,"lb","A new server takes a while to boot. What if you knew about the spike before it arrived?","A simulated load balancer that forecasts demand 5 to 10 minutes ahead and scales early.","A Ridge model, a spike detector and a Q-learning agent vote on each action. During spikes the queue is reordered by deadline, business value and efficiency.","Requests>Predict load>Ridge | Spike detector | Q-learning>Weighted vote>Scale or reorder","Python,Reinforcement learning","Akkiiitj/CAPR_LB"],
 ["vLLM capacity study",R+","+A,"ai","How many requests can one GPU take before users feel it?","Capacity planning for InfraMind’s incident summaries, before guessing GPU sizing.","Swept concurrency on a Tesla T4 with random and shared-prefix prompts, and measured throughput and tail latency.","Load sweep>vLLM server>Qwen 0.5B on T4>Find the knee","Python,Deep learning","Akkiiitj/vllm-t4-capacity-benchmark"],
